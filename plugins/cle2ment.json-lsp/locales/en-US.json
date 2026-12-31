@@ -1,9 +1,9 @@
 {
   "plugin.name": "JSON(C)",
-  "plugin.description": "Provides syntax diagnostics, JSON Schema validation, completion, and hover documentation for JSON and JSONC. Uses a standalone language server; no VS Code installation required.",
+  "plugin.description": "Provides syntax diagnostics, JSON Schema validation, completion, and hover documentation for JSON and JSONC. Uses a standalone language server; VS Code is not required.",
   "windowsServer.title": "Windows language server entry point",
   "windowsServer.description": "For npm installations, select .cmd; select .exe only when a standalone .exe is available. Searches the project's node_modules/.bin first, then PATH.",
-  "server.missing": "Check the project's node_modules/.bin and PATH. Using npm requires Node.js to be installed first. On Windows, npm corresponds to .cmd; when selecting .exe, you must provide the executable yourself.",
+  "server.missing": "Check the project's node_modules/.bin and PATH. Using npm requires Node.js to be installed first. On Windows, npm corresponds to .cmd; if you select .exe, you must provide the executable yourself.",
   "install.title": "Install the JSON language server globally with npm",
   "install.confirm": "Install vscode-langservers-extracted@4.10.0 globally with npm? This will download a package containing multiple language servers and may replace an existing global version. The package's install scripts will not be run."
 }
