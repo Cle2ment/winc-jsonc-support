@@ -7,7 +7,8 @@ import json
 import re
 import subprocess
 
-SOURCE = "Cle2ment/winc-json-lsp"
+SOURCE = "Cle2ment/winc-jsonc-support"
+LEGACY_SOURCE = "Cle2ment/winc-json-lsp"
 FORK = "Cle2ment/winc-registry"
 REGISTRY = "DEEIX-AI/winc-registry"
 PLUGIN = "cle2ment.json-lsp"
@@ -34,31 +35,37 @@ def registration(text, version, commit):
 
     current = tomllib.loads(text)
     expected = {
-        "repository": SOURCE,
         "repository_id": 1500182129,
         "owner_id": 88412363,
         "path": f"plugins/{PLUGIN}",
     }
-    if any(current.get(k) != v for k, v in expected.items()):
+    repository = current.get("repository")
+    if repository not in (SOURCE, LEGACY_SOURCE) or any(
+        type(current.get(k)) is not type(v) or current[k] != v for k, v in expected.items()
+    ):
         raise ValueError("Registry source or ownership changed; review manually")
     if current.get("status", "active") != "active" or commit in current.get("blocked_commits", []):
         raise ValueError("Registry status requires manual review")
     old = current["version"]
     if version_number(version) < version_number(old):
-        return old, text
+        return old, text, False
     if (version, commit) == (old, current["commit"]):
-        return old, text
+        return old, text, False
     if version == old or commit == current["commit"]:
         raise ValueError("Conflicting version or pinned commit in registry")
+    renamed = repository == LEGACY_SOURCE
+    changes = {"version": version, "commit": commit}
+    if renamed:
+        changes["repository"] = SOURCE
     updated = text
-    for key, value in (("version", version), ("commit", commit)):
+    for key, value in changes.items():
         updated = re.sub(
-            rf'^{key}[ \t]*=[ \t]*"{re.escape(current[key])}"',
-            f'{key} = "{value}"', updated, count=1, flags=re.MULTILINE,
+            rf'^({key}[ \t]*=[ \t]*"){re.escape(current[key])}(")',
+            rf'\g<1>{value}\2', updated, count=1, flags=re.MULTILINE,
         )
-    if tomllib.loads(updated) != dict(current, version=version, commit=commit):
+    if tomllib.loads(updated) != dict(current, **changes):
         raise ValueError("Unexpected registration format")
-    return old, updated
+    return old, updated, renamed
 
 
 def read_file(repo, path, ref):
@@ -66,13 +73,19 @@ def read_file(repo, path, ref):
     return base64.b64decode(file["content"]).decode(), file["sha"]
 
 
-def proposal(old, version, commit, manifest):
+def proposal(old, version, commit, manifest, *, renamed=False):
+    changes = "仅修改 `version` 和 `commit`"
+    if renamed:
+        changes = (
+            "更新 `version` 和 `commit`，"
+            f"并将 `repository` 从 `{LEGACY_SOURCE}` 更新为 `{SOURCE}`"
+        )
     commands = manifest["contributes"]["languageServers"]
     launchers = sorted({" ".join([entry["command"], *entry["args"]]) for entry in commands})
     permissions = json.dumps(manifest.get("permissions", []), ensure_ascii=False, indent=2)
     return f"""## 变更说明
 
-更新 JSON(C) 的社区插件注册，仅修改 `version` 和 `commit`。
+更新 JSON(C) 的社区插件注册，{changes}。
 [版本说明]({URL}/blob/{commit}/plugins/{PLUGIN}/CHANGELOG.md) · [源码差异]({URL}/compare/v{old}...v{version})
 
 | 插件 | 原版本 | 新版本 | 上游提交 |
@@ -116,7 +129,7 @@ def update(tag, commit, *, dry_run=False):
 
     base = api(REGISTRY, "commits/main")["sha"]
     text, blob = read_file(REGISTRY, PATH, base)
-    old, updated = registration(text, version, commit)
+    old, updated, renamed = registration(text, version, commit)
     if text == updated:
         print(f"Registry already has {old}; no update needed.")
         return
@@ -124,7 +137,7 @@ def update(tag, commit, *, dry_run=False):
     branch = f"automation/{PLUGIN}-{tag}"
     head = f"Cle2ment:{branch}"
     title = f"Update {PLUGIN} to {version}"
-    body = proposal(old, version, commit, manifest)
+    body = proposal(old, version, commit, manifest, renamed=renamed)
     if api(FORK, "")["parent"]["full_name"] != REGISTRY:
         raise ValueError("Unexpected registry fork")
     existing = api(REGISTRY, f"pulls?state=all&base=main&head={head}")

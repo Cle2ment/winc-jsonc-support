@@ -5,8 +5,8 @@
 
 ## 报告问题或提出建议
 
-先搜索[已有 Issue](https://github.com/Cle2ment/winc-json-lsp/issues)，有相同问题时补充复现信息。
-没有匹配项时，[选择对应表单](https://github.com/Cle2ment/winc-json-lsp/issues/new/choose)。
+先搜索[已有 Issue](https://github.com/Cle2ment/winc-jsonc-support/issues)，有相同问题时补充复现信息。
+没有匹配项时，[选择对应表单](https://github.com/Cle2ment/winc-jsonc-support/issues/new/choose)。
 小修复可以直接提 PR；涉及新权限、语言识别规则或启动方式的改动，请先讨论使用场景。
 
 排查启动或补全问题时，请区分以下情况：
@@ -63,11 +63,11 @@
 
 ### 翻译工作流授权
 
-两套工作流共用以下 [Actions 仓库密钥](https://github.com/Cle2ment/winc-json-lsp/settings/secrets/actions)：
+两套工作流共用以下 [Actions 仓库密钥](https://github.com/Cle2ment/winc-jsonc-support/settings/secrets/actions)：
 
 - `DEEPSEEK_API_KEY` 只传给翻译步骤。缺少时自动运行会提示并跳过，手动运行会报错。
 - `TRANSLATION_PAT` 用于发布译文。由对本仓库有写权限的账号[创建 Fine-grained PAT](https://github.com/settings/personal-access-tokens/new?name=Winc+translations&target_name=Cle2ment&contents=write&pull_requests=write)。
-  选择 **Only select repositories**，仅选 `Cle2ment/winc-json-lsp`。将 **Contents** 和 **Pull requests**
+  选择 **Only select repositories**，仅选 `Cle2ment/winc-jsonc-support`。将 **Contents** 和 **Pull requests**
   设为 **Read and write**，其余保留默认。设置有效期并在到期前更新密钥。
   不需要 Actions 或 Workflows 写权限，不要复用跨仓库的 `WINC_REGISTRY_TOKEN`。
 
@@ -85,13 +85,14 @@ python -B -m unittest discover -s tests -p test_publish_translations.py
 
 [发布工作流](.github/workflows/release.yml)的 `registry` 任务只在正式版 ZIP 发布成功后运行。
 它从官方 `DEEIX-AI/winc-registry` 的 `main` 创建版本分支到 `Cle2ment/winc-registry`，
-仅更新 `plugins/cle2ment.json-lsp.toml` 中的 `version` 和 `commit`，并向官方 `main` 提交 PR。
+更新 `plugins/cle2ment.json-lsp.toml` 中的 `version` 和 `commit`，并向官方 `main` 提交 PR。
+如果注册表仍使用旧仓库名，脚本会先核对仓库 ID、所有者 ID 和插件路径，再随版本更新将 `repository` 改为 `Cle2ment/winc-jsonc-support`。
 以官方审核和索引发布为准。不要手动修改 `index.json`，也不要删除用于提交更新的 Fork。
 
 **首次配置：** 仓库自带的 `GITHUB_TOKEN` 不能跨仓库提交。使用拥有上述 Fork 的账号，
 创建有到期日、仅勾选 `public_repo` 的 [GitHub classic PAT](https://github.com/settings/tokens/new)。
 此权限可写该账号有权写入的其他公开仓库，不能限制到这一个 Fork。不要选择整个 `repo` 或 `workflow`。
-在**插件源码仓库**的 [Actions secrets](https://github.com/Cle2ment/winc-json-lsp/settings/secrets/actions)
+在**插件源码仓库**的 [Actions secrets](https://github.com/Cle2ment/winc-jsonc-support/settings/secrets/actions)
 中新增 `WINC_REGISTRY_TOKEN`，不要把令牌写进代码、日志或聊天。只为受信任的 `master` 提交打发布标签。
 没有令牌时，工作流会警告并跳过提交，不影响已发布的 ZIP。
 
