@@ -10,9 +10,9 @@ User guides: [简体中文](plugins/cle2ment.json-lsp/README.zh-CN.md) · [Engli
 
 ## Installation
 
-1. Search for `cle2ment.json-lsp` in the plugin marketplace of Winc 0.3.798 or later. Alternatively, download the plugin ZIP from [GitHub Releases](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) (do not choose `Source code`), then select that file in "Settings → Plugins → Add Plugin".
+1. Search for `cle2ment.json-lsp` in the plugin marketplace of Winc 0.3.798 or later. Alternatively, download the plugin ZIP from [GitHub Releases](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) (do not choose `Source code`), then select the file in "Settings → Plugins → Add Plugin".
 2. Enable the plugin and review and approve the required program permissions. Winc searches for `node_modules/.bin` upward from the language server root, then searches `PATH`. Only approve programs in trusted projects.
-3. **Skip this step if a server is already available.** If the server is missing locally, install Node.js and npm first, then click "Install" and confirm the global installation. Winc will search for the server again after installation succeeds. For remote projects, or when you do not want to grant the plugin npm permissions, run the following manually on the target host:
+3. **Skip this step if a server is already available.** If the server is missing locally, install Node.js and npm first, then click "Install" and confirm the global installation. Winc will search for the server again after installation succeeds. For remote projects, or if you do not want to grant the plugin npm permissions, run the following manually on the target host:
 
    ```sh
    npm install --global --ignore-scripts --no-audit --no-fund vscode-langservers-extracted@4.10.0
@@ -20,11 +20,11 @@ User guides: [简体中文](plugins/cle2ment.json-lsp/README.zh-CN.md) · [Engli
 
    This package contains multiple language servers and may replace existing global versions. The plugin does not install automatically when opening or saving files. Restart Winc after manually modifying `PATH`.
 
-On Windows, the plugin uses npm’s `.cmd` launcher by default. If you only have a standalone `.exe`, set “Windows language server entry point” to `Windows (.exe)` in the plugin settings. No npm installation is needed in that case. On macOS and Linux, the command has no extension.
+Windows uses npm's `.cmd` entry by default. If only a standalone `.exe` is available, select `Windows (.exe)` under "Windows language server entry" in the plugin settings; no npm installation is needed. macOS and Linux use commands without a suffix.
 
 You can also install from the Git URL `https://github.com/Cle2ment/winc-jsonc-support`. During development, register `plugins/cle2ment.json-lsp/` as a development plugin and do not load the installed version at the same time.
 
-**Switching from custom commands:** Winc's `lsp.commands.json` and `lsp.commands.jsonc` settings take precedence over plugin commands. Back them up first, then remove only the keys you want to hand over to the plugin. Do not change them to empty arrays, as that disables language services. To roll back, disable the plugin and restore the backup. If the old commands associate schemas by filename, read the association instructions in the user guide above before switching.
+**Switching from custom commands:** Winc's `lsp.commands.json` and `lsp.commands.jsonc` settings take precedence over plugin commands. Back them up first, then remove only the keys you want to hand over to the plugin. Do not change them to an empty array, as that disables language services. To roll back, disable the plugin and restore the backup. If the old commands associate schemas by filename, read the association notes in the user guide above before switching.
 
 ## Verify in Winc
 
@@ -37,7 +37,7 @@ Save the following content as `demo.json` and `demo.jsonc` respectively, and con
 }
 ```
 
-Then replace `demo.json` with the following content. When online, `name` should indicate that its type must be a string. Hover over the key name to view its description, and try completing `scripts` on a new line inside the object.
+Then replace `demo.json` with the following content. When online, `name` should report that its type must be a string. Hover over the key name to view its description, and try completing `scripts` on a new line inside the object.
 
 ```json
 {
@@ -55,17 +55,17 @@ winc plugin check plugins/cle2ment.json-lsp
 python -B -m unittest discover -s tests
 ```
 
-The tests verify the manifest, snippets, translations, and stdio protocol. They do not execute installation commands and cannot replace Winc UI and permission testing. On Windows, if `winc` does not show results, you can use `& "$env:LOCALAPPDATA\Programs\winc\winc.exe"` in PowerShell instead of `winc`.
+The tests verify the manifest, snippets, translations, and stdio protocol. They do not execute installation commands and cannot replace Winc UI and permission testing. On Windows, if `winc` does not display results, you can use `& "$env:LOCALAPPDATA\Programs\winc\winc.exe"` in PowerShell instead of `winc`.
 
 ## Contributing
 
-Questions, issue reports, translation improvements, and code contributions are welcome in Chinese or English. Please read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. The target branch for PRs is `master`. To report a security vulnerability, use [private reporting](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new) and do not publicly disclose reproduction details; see the [security policy](SECURITY.md) for details.
+Questions, issue reports, translation improvements, and code contributions are welcome in Chinese or English. Please read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. The target branch for PRs is `master`. To report a security vulnerability, use [private reporting](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new) and do not disclose reproduction details publicly; see the [security policy](SECURITY.md) for details.
 
 ## Release
 
-PRs and pushes to the `master` branch only run checks. For a release, update the plugin's `plugin.json` version and `CHANGELOG.md` via a PR. After merging and syncing the main branch, push a signed tag matching the manifest version for that commit.
+PRs and pushes to `master` only run checks. To release, update the plugin's `plugin.json` version and `CHANGELOG.md` via a PR. After merging and syncing the main branch, push a signed tag matching the manifest version for that commit.
 
-The [release workflow](.github/workflows/release.yml) verifies the version and runs tests, packages the plugin in a temporary directory on the runner, and attaches the ZIP to the GitHub Release. Do not generate or store ZIP files in the repository root. To re-release an existing version, manually run the workflow on `master` and enter the tag name; the workflow uses the source code at that tag and does not overwrite an existing attachment with the same name.
+The [release workflow](.github/workflows/release.yml) verifies the version and runs tests, packages the ZIP in a temporary directory on the runner, and attaches the ZIP to the GitHub Release. Do not generate or store ZIP files in the repository root. To re-release an existing version, manually run the workflow on `master` and enter the tag name; the workflow uses the source code at that tag and does not overwrite an existing attachment with the same name.
 
 After cross-repository permissions are configured, a successful release automatically submits an update PR to [Winc Registry](https://github.com/DEEIX-AI/winc-registry). The marketplace index is updated only after official review and merging. See the [contributing guide](CONTRIBUTING.md) for configuration and retry instructions.
 
