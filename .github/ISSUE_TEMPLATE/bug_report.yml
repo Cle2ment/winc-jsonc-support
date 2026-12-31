@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         请先搜索已有 Issue。不要粘贴完整配置、令牌、私有路径或内部 URL。
-        Please redact private data. [Report security issues privately](https://github.com/Cle2ment/winc-json-lsp/security/advisories/new).
+        Please redact private data. [Report security issues privately](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new).
   - type: textarea
     id: environment
     attributes:

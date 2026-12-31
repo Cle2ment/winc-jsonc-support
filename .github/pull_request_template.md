@@ -10,5 +10,5 @@
 
 <!-- 是否改变权限、程序查找顺序、文件关联或用户配置？如需迁移，请说明步骤。无影响可写“无”。 -->
 
-- [ ] 已阅读 [贡献指南](https://github.com/Cle2ment/winc-json-lsp/blob/master/CONTRIBUTING.md)，并有权按 GPL-3.0-or-later 提交本次贡献。
+- [ ] 已阅读 [贡献指南](https://github.com/Cle2ment/winc-jsonc-support/blob/master/CONTRIBUTING.md)，并有权按 GPL-3.0-or-later 提交本次贡献。
 - [ ] 已移除私有数据、凭据和本地构建产物。

@@ -4,13 +4,13 @@
 
 JSON(C) 为 Winc 提供语法诊断、JSON Schema 校验、补全、悬停说明和 13 个代码片段。它使用独立的 `vscode-json-language-server`，无需安装 VS Code。
 
-[插件市场收录记录](https://github.com/DEEIX-AI/winc-registry/blob/main/plugins/cle2ment.json-lsp.toml) · [下载 ZIP](https://github.com/Cle2ment/winc-json-lsp/releases/latest) · [提交 Issue](https://github.com/Cle2ment/winc-json-lsp/issues/new/choose)
+[插件市场收录记录](https://github.com/DEEIX-AI/winc-registry/blob/main/plugins/cle2ment.json-lsp.toml) · [下载 ZIP](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) · [提交 Issue](https://github.com/Cle2ment/winc-jsonc-support/issues/new/choose)
 
 使用指南：[简体中文](plugins/cle2ment.json-lsp/README.zh-CN.md) · [English](plugins/cle2ment.json-lsp/README.md) · [繁體中文](plugins/cle2ment.json-lsp/README.zh-Hant.md)
 
 ## 安装
 
-1. 在 Winc 0.3.798 或更高版本的插件市场中搜索 `cle2ment.json-lsp`。也可以从 [GitHub Releases](https://github.com/Cle2ment/winc-json-lsp/releases/latest) 下载插件 ZIP（不要选 `Source code`），在「设置 → 插件 → 添加插件」中选择该文件。
+1. 在 Winc 0.3.798 或更高版本的插件市场中搜索 `cle2ment.json-lsp`。也可以从 [GitHub Releases](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) 下载插件 ZIP（不要选 `Source code`），在「设置 → 插件 → 添加插件」中选择该文件。
 2. 启用插件，核对并批准所需的程序权限。Winc 从语言服务器根目录逐级向上查找 `node_modules/.bin`，再查找 `PATH`。仅批准可信项目中的程序。
 3. **已有服务器可跳过此步。** 本地缺少服务器时，先安装 Node.js 和 npm，再点击「安装」并确认全局安装。Winc 会在安装成功后重新查找服务器。对于远程项目，或不希望授予插件 npm 权限时，可在目标主机手动运行：
 
@@ -22,7 +22,7 @@ JSON(C) 为 Winc 提供语法诊断、JSON Schema 校验、补全、悬停说明
 
 Windows 默认使用 npm 的 `.cmd` 入口。若只有独立的 `.exe`，请在插件设置的「Windows 语言服务器入口」选择 `Windows (.exe)`，无需通过 npm 安装。macOS 和 Linux 使用无后缀命令。
 
-也可以从 Git 地址 `https://github.com/Cle2ment/winc-json-lsp` 安装。开发时登记 `plugins/cle2ment.json-lsp/` 为开发插件，不要同时加载已安装版。
+也可以从 Git 地址 `https://github.com/Cle2ment/winc-jsonc-support` 安装。开发时登记 `plugins/cle2ment.json-lsp/` 为开发插件，不要同时加载已安装版。
 
 **从自定义命令切换：** Winc 的 `lsp.commands.json` 和 `lsp.commands.jsonc` 设置优先于插件命令。请先备份，再仅移除要交给插件的键。不要改为空数组，那会禁用语言服务。要回退，禁用插件并恢复备份。若旧命令负责按文件名关联 Schema，切换前请先阅读上方使用指南中的关联说明。
 
@@ -59,7 +59,7 @@ python -B -m unittest discover -s tests
 
 ## 参与贡献
 
-欢迎用中文或英文提问、报告问题、改进翻译或提交代码。请先阅读[贡献指南](CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)。PR 的目标分支是 `master`。发现安全漏洞请[私密报告](https://github.com/Cle2ment/winc-json-lsp/security/advisories/new)，不要公开复现细节，详见[安全政策](SECURITY.md)。
+欢迎用中文或英文提问、报告问题、改进翻译或提交代码。请先阅读[贡献指南](CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)。PR 的目标分支是 `master`。发现安全漏洞请[私密报告](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new)，不要公开复现细节，详见[安全政策](SECURITY.md)。
 
 ## 发布
 

@@ -4,13 +4,13 @@
 
 JSON(C) provides syntax diagnostics, JSON Schema validation, completion, hover documentation, and 13 code snippets for Winc. It uses the standalone `vscode-json-language-server` and does not require VS Code to be installed.
 
-[Plugin registry entry](https://github.com/DEEIX-AI/winc-registry/blob/main/plugins/cle2ment.json-lsp.toml) · [Download ZIP](https://github.com/Cle2ment/winc-json-lsp/releases/latest) · [Submit an issue](https://github.com/Cle2ment/winc-json-lsp/issues/new/choose)
+[Plugin registry entry](https://github.com/DEEIX-AI/winc-registry/blob/main/plugins/cle2ment.json-lsp.toml) · [Download ZIP](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) · [Submit an issue](https://github.com/Cle2ment/winc-jsonc-support/issues/new/choose)
 
 User guides: [简体中文](plugins/cle2ment.json-lsp/README.zh-CN.md) · [English](plugins/cle2ment.json-lsp/README.md) · [繁體中文](plugins/cle2ment.json-lsp/README.zh-Hant.md)
 
 ## Installation
 
-1. Search for `cle2ment.json-lsp` in the plugin marketplace of Winc 0.3.798 or later. Alternatively, download the plugin ZIP from [GitHub Releases](https://github.com/Cle2ment/winc-json-lsp/releases/latest) (do not choose `Source code`), then select that file in "Settings → Plugins → Add Plugin".
+1. Search for `cle2ment.json-lsp` in the plugin marketplace of Winc 0.3.798 or later. Alternatively, download the plugin ZIP from [GitHub Releases](https://github.com/Cle2ment/winc-jsonc-support/releases/latest) (do not choose `Source code`), then select that file in "Settings → Plugins → Add Plugin".
 2. Enable the plugin and review and approve the required program permissions. Winc searches for `node_modules/.bin` upward from the language server root, then searches `PATH`. Only approve programs in trusted projects.
 3. **Skip this step if a server is already available.** If the server is missing locally, install Node.js and npm first, then click "Install" and confirm the global installation. Winc will search for the server again after installation succeeds. For remote projects, or when you do not want to grant the plugin npm permissions, run the following manually on the target host:
 
@@ -22,7 +22,7 @@ User guides: [简体中文](plugins/cle2ment.json-lsp/README.zh-CN.md) · [Engli
 
 On Windows, the plugin uses npm’s `.cmd` launcher by default. If you only have a standalone `.exe`, set “Windows language server entry point” to `Windows (.exe)` in the plugin settings. No npm installation is needed in that case. On macOS and Linux, the command has no extension.
 
-You can also install from the Git URL `https://github.com/Cle2ment/winc-json-lsp`. During development, register `plugins/cle2ment.json-lsp/` as a development plugin and do not load the installed version at the same time.
+You can also install from the Git URL `https://github.com/Cle2ment/winc-jsonc-support`. During development, register `plugins/cle2ment.json-lsp/` as a development plugin and do not load the installed version at the same time.
 
 **Switching from custom commands:** Winc's `lsp.commands.json` and `lsp.commands.jsonc` settings take precedence over plugin commands. Back them up first, then remove only the keys you want to hand over to the plugin. Do not change them to empty arrays, as that disables language services. To roll back, disable the plugin and restore the backup. If the old commands associate schemas by filename, read the association instructions in the user guide above before switching.
 
@@ -59,7 +59,7 @@ The tests verify the manifest, snippets, translations, and stdio protocol. They 
 
 ## Contributing
 
-Questions, issue reports, translation improvements, and code contributions are welcome in Chinese or English. Please read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. The target branch for PRs is `master`. To report a security vulnerability, use [private reporting](https://github.com/Cle2ment/winc-json-lsp/security/advisories/new) and do not publicly disclose reproduction details; see the [security policy](SECURITY.md) for details.
+Questions, issue reports, translation improvements, and code contributions are welcome in Chinese or English. Please read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. The target branch for PRs is `master`. To report a security vulnerability, use [private reporting](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new) and do not publicly disclose reproduction details; see the [security policy](SECURITY.md) for details.
 
 ## Release
 
