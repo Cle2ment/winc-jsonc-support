@@ -12,7 +12,7 @@ TAG = "v1.1.2"
 COMMIT = "b" * 40
 BASE = "c" * 40
 BRANCH = f"automation/{registry.PLUGIN}-{TAG}"
-TEXT = f"""repository = "Cle2ment/winc-json-lsp"
+TEXT = f"""repository = "Cle2ment/winc-jsonc-support"
 owner_id = 88412363
 repository_id = 1500182129
 path = "plugins/cle2ment.json-lsp"
@@ -25,6 +25,7 @@ name = "Cle2ment"
 github = "Cle2ment"
 """
 UPDATED = TEXT.replace("1.1.1", "1.1.2").replace("a" * 40, COMMIT)
+LEGACY_TEXT = TEXT.replace("Cle2ment/winc-jsonc-support", "Cle2ment/winc-json-lsp")
 
 
 @unittest.skipUnless(
@@ -112,6 +113,26 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(pr[3]["head"], f"Cle2ment:{BRANCH}")
         for expected in (COMMIT, "server --stdio", "npm.cmd", "1.1.1", "1.1.2"):
             self.assertIn(expected, pr[3]["body"])
+        self.assertIn("仅修改 `version` 和 `commit`。", pr[3]["body"])
+        self.assertIn("https://github.com/Cle2ment/winc-jsonc-support/", pr[3]["body"])
+
+    def test_legacy_repository_migrates_with_next_version(self):
+        old_line = 'repository  =  "Cle2ment/winc-json-lsp" # keep Cle2ment/winc-json-lsp'
+        new_line = old_line.replace("Cle2ment/winc-json-lsp", "Cle2ment/winc-jsonc-support", 1)
+        text = LEGACY_TEXT.replace(LEGACY_TEXT.splitlines()[0], old_line).replace("\n", "\r\n")
+        expected = UPDATED.replace(UPDATED.splitlines()[0], new_line).replace("\n", "\r\n")
+        self.file(registry.REGISTRY, registry.PATH, BASE, text)
+        self.file(registry.FORK, registry.PATH, BRANCH, expected)
+
+        registry.update(TAG, COMMIT)
+
+        _, change, pr = self.writes
+        self.assertEqual(base64.b64decode(change[3]["content"]).decode(), expected)
+        self.assertIn(
+            "更新 `version` 和 `commit`，并将 "
+            "`repository` 从 `Cle2ment/winc-json-lsp` 更新为 `Cle2ment/winc-jsonc-support`",
+            pr[3]["body"],
+        )
 
     def test_dry_run_and_duplicate_pr_do_not_write(self):
         registry.update(TAG, COMMIT, dry_run=True)
@@ -137,17 +158,30 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual([call[1] for call in self.writes], ["pulls"])
 
     def test_same_or_newer_registered_version_is_left_alone(self):
-        for text in (UPDATED, TEXT.replace("1.1.1", "1.1.10")):
-            self.file(registry.REGISTRY, registry.PATH, BASE, text)
-            registry.update(TAG, COMMIT)
+        for text in (TEXT, LEGACY_TEXT):
+            for unchanged in (
+                text.replace("1.1.1", "1.1.2").replace("a" * 40, COMMIT),
+                text.replace("1.1.1", "1.1.10"),
+            ):
+                self.file(registry.REGISTRY, registry.PATH, BASE, unchanged)
+                registry.update(TAG, COMMIT)
         self.assertFalse(self.writes)
 
     def test_reject_changed_identity_conflicting_commit_and_block(self):
         for text in (
+            TEXT.replace("Cle2ment/winc-jsonc-support", "Cle2ment/other"),
             TEXT.replace("88412363", "1"),
+            LEGACY_TEXT.replace("88412363", "1"),
+            LEGACY_TEXT.replace("1500182129", "1"),
+            LEGACY_TEXT.replace("1500182129", "1500182129.0"),
+            LEGACY_TEXT.replace("plugins/cle2ment.json-lsp", "plugins/other"),
             TEXT.replace("1.1.1", "1.1.2"),
+            LEGACY_TEXT.replace("1.1.1", "1.1.2"),
+            LEGACY_TEXT.replace("a" * 40, COMMIT),
             'status = "blocked"\n' + TEXT,
             f'blocked_commits = ["{COMMIT}"]\n' + TEXT,
+            'status = "blocked"\n' + LEGACY_TEXT,
+            f'blocked_commits = ["{COMMIT}"]\n' + LEGACY_TEXT,
         ):
             self.file(registry.REGISTRY, registry.PATH, BASE, text)
             with self.assertRaises(ValueError):

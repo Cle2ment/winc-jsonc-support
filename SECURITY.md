@@ -1,7 +1,7 @@
 # 安全报告 · Security policy
 
 如果问题可能导致运行未经授权的程序、泄露敏感信息或安装包被替换，请通过
-[GitHub 私密漏洞报告](https://github.com/Cle2ment/winc-json-lsp/security/advisories/new)
+[GitHub 私密漏洞报告](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new)
 联系维护者。**不要在公开 Issue、PR 或 Actions 日志中披露漏洞细节。**
 
 请尽量提供：
@@ -13,11 +13,11 @@
 安全修复以最新稳定版为主。旧版问题也可报告，请注明是否能在最新版复现。
 维护者会通过私密报告跟进，与你协调修复和披露。若无法使用该入口，请通过
 [维护者主页](https://github.com/Cle2ment)列出的联系方式私下联系。
-常规安装、补全或配置问题请使用[公开 Issue 表单](https://github.com/Cle2ment/winc-json-lsp/issues/new/choose)。
+常规安装、补全或配置问题请使用[公开 Issue 表单](https://github.com/Cle2ment/winc-jsonc-support/issues/new/choose)。
 
 ## English
 
-Use [private vulnerability reporting](https://github.com/Cle2ment/winc-json-lsp/security/advisories/new).
+Use [private vulnerability reporting](https://github.com/Cle2ment/winc-jsonc-support/security/advisories/new).
 Include affected versions, a minimal reproduction, required permissions and impact.
 Remove secrets and private data. Please coordinate disclosure privately, not through
 public issues or PRs. Fixes target the latest stable release.
