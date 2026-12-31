@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Point the source and license links in all three plugin guides to the renamed
+  `Cle2ment/winc-jsonc-support` repository.
+- The plugin ID remains `cle2ment.json-lsp`. No settings or permission changes
+  are required.
+
 ## 1.1.1
 
 - Clarify Windows launcher settings and npm installation prompts in English
