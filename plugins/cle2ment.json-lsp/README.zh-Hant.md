@@ -95,5 +95,5 @@ Schema 的診斷、補全和說明可能不可用。
 Copyright © 2026 Cle2ment and JSON(C) contributors.
 GNU General Public License version 3 or (at your option) any later version
 (`GPL-3.0-or-later`), without warranty.
-[許可全文](https://github.com/Cle2ment/winc-json-lsp/blob/master/LICENSE) ·
-[原始碼及各版本標籤](https://github.com/Cle2ment/winc-json-lsp/tags)
+[許可全文](https://github.com/Cle2ment/winc-jsonc-support/blob/master/LICENSE) ·
+[原始碼及各版本標籤](https://github.com/Cle2ment/winc-jsonc-support/tags)

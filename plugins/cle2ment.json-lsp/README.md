@@ -96,5 +96,5 @@ and does not require a JavaScript adapter. Keep `validate.enable: true`; otherwi
 Copyright © 2026 Cle2ment and JSON(C) contributors.
 GNU General Public License version 3 or (at your option) any later version
 (`GPL-3.0-or-later`), without warranty.
-[Full license text](https://github.com/Cle2ment/winc-json-lsp/blob/master/LICENSE) ·
-[Source code and version tags](https://github.com/Cle2ment/winc-json-lsp/tags)
+[Full license text](https://github.com/Cle2ment/winc-jsonc-support/blob/master/LICENSE) ·
+[Source code and version tags](https://github.com/Cle2ment/winc-jsonc-support/tags)
